@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/catalog.svg" alt="A shell running omp plugin marketplace add mort-sh/mort-mart, which prints Added marketplace, then omp plugin discover listing seven entries in cyan with their versions and descriptions: identity-scrub@1.0.0, omp-sidebar-extension@0.8.0, omp-worktrunk-extension@0.5.0, omp-software-factory@0.8.0, omp-portkey-integration@0.2.0, omp-graphify@0.2.0 and omp-tui@0.1.0" width="809">
+  <img src="docs/images/catalog.svg" alt="A shell running omp plugin marketplace add mort-sh/mort-mart, which prints Added marketplace, then omp plugin discover listing seven entries in cyan with their versions and descriptions: identity-scrub@1.0.0, omp-sidebar-extension@0.8.0, omp-worktrunk-extension@0.5.0, omp-software-factory@0.8.1, omp-portkey-integration@0.2.0, omp-graphify@0.2.0 and omp-tui@0.1.0" width="809">
 </p>
 
 This is a catalog, not an application: there is nothing to build or run. omp reads `.omp-plugin/marketplace.json`,
@@ -117,7 +117,7 @@ The five extensions are separate repositories. The omp catalog installs each one
 |---|---|---|
 | `omp-sidebar-extension` | `github`, `mort-sh/omp-sidebar-extension` | `d32cdff` |
 | `omp-worktrunk-extension` | `github`, `mort-sh/omp-worktrunk-extension` | `265b9bf` |
-| `omp-software-factory` | `git-subdir`, `mort-sh/omp-software-factory`, path `plugins/omp-software-factory` | `9929809` |
+| `omp-software-factory` | `git-subdir`, `mort-sh/omp-software-factory`, path `plugins/omp-software-factory` | `8058f43` |
 | `omp-portkey-integration` | `github`, `mort-sh/omp-portkey-integration` | `53d1eb2` |
 | `omp-graphify` | `github`, `mort-sh/omp-graphify` | `7485b77` |
 
