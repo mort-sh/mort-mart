@@ -10,6 +10,7 @@ Extension releases do not come through pull requests: the Sync releases workflow
 
 ## How it was checked
 
+- [ ] `make ci` passes (it runs all of these)
 - [ ] `scripts/check-pins.sh` passes
 - [ ] `claude plugin validate ./plugins/<name> --strict` passes for each Claude plugin touched
 - [ ] `bun scripts/screenshots.ts --check` passes (regenerated with `bun scripts/screenshots.ts` if the catalogs changed)

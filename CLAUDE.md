@@ -11,7 +11,7 @@ Layout:
 - `.omp-plugin/marketplace.json` — the omp catalog (omp reads it before `.claude-plugin/`). Lists every plugin and the `omp-tui` skills bundle.
 - `.claude-plugin/marketplace.json` — the Claude Code catalog. Lists only harness-portable entries that work under Claude Code too: `identity-scrub`. The omp extensions and the omp-only `omp-tui` skills bundle are not listed.
 - `plugins/<name>/` — in-repo plugins, each with `.claude-plugin/plugin.json` (omp reads it too, for skill/command paths and version).
-- `plugins/omp-sidebar-extension`, `plugins/omp-worktrunk-extension`, `plugins/omp-software-factory`, `plugins/omp-portkey-integration`, `plugins/omp-graphify` — git submodules of the extension repos. Each is pinned to its newest `vX.Y.Z` release tag by `scripts/sync-releases.ts`, which the Sync releases workflow runs hourly and each extension's release job starts (catalog `sha`/`version`, submodule, README pin row, pictures). The software-factory repo is itself a marketplace; its plugin lives at `plugins/omp-software-factory/plugins/omp-software-factory`.
+- `plugins/omp-sidebar-extension`, `plugins/omp-worktrunk-extension`, `plugins/omp-software-factory`, `plugins/omp-portkey-integration`, `plugins/omp-graphify` — git submodules of the extension repos. Each is pinned to its newest `vX.Y.Z` release tag by `scripts/sync-releases.ts`, which the Sync releases workflow runs daily and each extension's release job starts (catalog `sha`/`version`, submodule, README pin row, pictures). The software-factory repo is itself a marketplace; its plugin lives at `plugins/omp-software-factory/plugins/omp-software-factory`.
 - `skills/omp-tui/<skill>/SKILL.md` — standalone skills, shipped as the `omp-tui` bundle.
 - `scripts/check-pins.sh`, `scripts/screenshots.ts`, `scripts/term-svg.ts`, `scripts/sync-releases.ts`, `scripts/catalog-integration.ts` (each + `.test.ts`) — repo tooling (not plugin payloads).
 - `.github/` — CI (`ci.yml`), the release sync (`sync-releases.yml`), the catalog on the newest omp (`catalog-integration.yml`), `omp-version` (the omp CI draws the pictures with; bump it when you regenerate them with a newer omp), issue and PR templates.
@@ -52,11 +52,11 @@ bun scripts/screenshots.ts --check                  # README pictures still matc
 bun test scripts                                    # sync-releases and catalog-integration tests
 ```
 
-CI runs the same gate (`.github/workflows/ci.yml`). Commits are one-line Conventional Commits (`CONTRIBUTING.md`); pull request titles too, since they are squash-merged.
+Each `git push` runs the same gate on your machine first (`make ci-gate`, on a clean copy of the commit), `make ship PR=<n>` runs it with the omp integration before a merge, and GitHub runs both only before a catalog release (`.github/workflows/ci.yml`, started by hand). `make setup` switches the push check on. Commits are one-line Conventional Commits (`CONTRIBUTING.md`); pull request titles too, since they are squash-merged.
 
 `--strict` promotes unrecognized-field warnings to errors; unrecognized fields otherwise load fine at runtime, so without it a typo'd key passes silently.
 
-omp catalog on the installed omp, automated: `bun scripts/catalog-integration.ts` clones HEAD without submodules into a throwaway home, installs every entry, runs `omp plugin doctor`, and checks in a real omp session (stub model on 127.0.0.1) that each extension's tools and commands and every `omp-tui` skill are there and a prompt completes with all of them loaded. It tests committed HEAD, not the working tree. The **Catalog integration** workflow runs it on every pull request, every push to `main` and daily against the newest omp; a failed daily run opens an issue. A new extension entry needs its tools and commands in `EXPECTED` (its test fails until they are there).
+omp catalog on the installed omp, automated: `bun scripts/catalog-integration.ts` clones HEAD without submodules into a throwaway home, installs every entry, runs `omp plugin doctor`, and checks in a real omp session (stub model on 127.0.0.1) that each extension's tools and commands and every `omp-tui` skill are there and a prompt completes with all of them loaded. It tests committed HEAD, not the working tree. `make ci` runs it with the newest omp, and the **Catalog integration** workflow runs it daily; a failed daily run opens an issue. A new extension entry needs its tools and commands in `EXPECTED` (its test fails until they are there).
 
 Claude catalog end to end — the only way to confirm `.claude-plugin/marketplace.json` parses *and* every `source` resolves:
 
@@ -83,6 +83,16 @@ rm -rf "$T"
 ```
 
 omp only accepts `https://`, `git@`, `ssh://`, GitHub `owner/repo`, or local paths as marketplace sources (not `file://`). To test an unpushed commit, `git clone --bare` a snapshot commit to `$T/mm.git` and put a `git` wrapper first on `PATH` that rewrites a placeholder `https://` URL to `file://$T/mm.git` before exec'ing the real git.
+
+## GitHub Actions
+
+GitHub Actions minutes are limited, so GitHub runs the heavy checks only for a release. Yours run on this machine.
+
+- Run `make ci` before you push. The pre-push hook (`make setup` turns it on) runs the checks too; never skip it.
+- Merge with `make ship PR=<number>`, only when asked to. It checks the pull request here first.
+- Never add a workflow that starts on a push, a pull request or a schedule. Add new checks to `make ci`.
+  The daily catalog check and the daily release sync are the only two that start on their own.
+- Start a hosted run only to cut a release.
 
 ## Constraints that shape the layout
 

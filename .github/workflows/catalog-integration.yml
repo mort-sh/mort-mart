@@ -1,13 +1,12 @@
 # The catalog on the newest omp (CONTRIBUTING.md): `bun scripts/catalog-integration.ts` installs every entry of
 # .omp-plugin/marketplace.json from a clone of HEAD, as users get them, and checks them together in a real omp session.
-# Runs on every pull request and push to main, and daily, so an omp release that breaks a pinned extension is caught
-# within a day; a failed daily run opens an issue (or comments on the open one).
+# Runs daily, for about a minute, so an omp release that breaks a pinned extension is caught within a day; a failed daily
+# run opens an issue (or comments on the open one). CI runs it too, before a catalog release. Pushes and pull requests
+# start nothing here: `make ship` runs the same check on your machine before a merge.
 name: Catalog integration
 
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_call:
   schedule:
     - cron: "53 6 * * *"
   workflow_dispatch:
@@ -21,7 +20,7 @@ permissions:
 
 concurrency:
   group: catalog-integration-${{ github.ref }}-${{ inputs.omp || 'latest' }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 jobs:
   integration:
@@ -38,12 +37,8 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: latest
-      - name: Install omp
-        run: |
-          bun add --global "@oh-my-pi/pi-coding-agent@$OMP"
-          bun pm bin --global >> "$GITHUB_PATH"
       - name: Catalog integration checks
-        run: bun scripts/catalog-integration.ts
+        run: make ci-integration
       - name: Report a failed daily run
         if: failure() && github.event_name == 'schedule'
         env:

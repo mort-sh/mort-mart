@@ -10,7 +10,7 @@
 //   - the README's pinned-commit row and every `<entry>@<version>` in it (picture descriptions),
 //   - the README pictures, regenerated with scripts/screenshots.ts (needs omp on PATH),
 // then runs scripts/check-pins.sh. `--push` (needs a clean checkout of main at origin/main) commits as the identity in
-// identity-scrub.conf and pushes to main; the sync-releases workflow runs it hourly and on demand. `--dry-run` only
+// identity-scrub.conf and pushes to main; the sync-releases workflow runs it daily and on demand. `--dry-run` only
 // reports. It never moves an entry back to an older version.
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

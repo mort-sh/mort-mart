@@ -138,7 +138,7 @@ Install `omp-graphify` with `omp plugin install omp-graphify@mort-mart`. The ext
 `pipx install graphifyy`, then run `/graphify init` in your project to build its graph.
 
 Each pin is an extension's newest release: a `vX.Y.Z` tag with a GitHub release, made by that repository's release
-job. The **Sync releases** workflow here (`scripts/sync-releases.ts`) checks every hour, and is started by each release
+job. The **Sync releases** workflow here (`scripts/sync-releases.ts`) checks every day, and is started by each release
 job, and moves the catalog `sha` and `version`, the submodule, the row above and the pictures to a new release.
 
 This repository also holds them as git submodules under `plugins/`, recorded at the same commits. The submodules are
