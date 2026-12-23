@@ -18,3 +18,7 @@
 	path = plugins/omp-graphify
 	url = https://github.com/mort-sh/omp-graphify
 	branch = main
+[submodule "plugins/omp-stats-sync"]
+	path = plugins/omp-stats-sync
+	url = https://github.com/mort-sh/omp-stats-sync
+	branch = main
