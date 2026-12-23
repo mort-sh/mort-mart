@@ -35,6 +35,7 @@ export const EXPECTED: Record<string, { tools?: string[]; commands?: string[] }>
 	},
 	"omp-portkey-integration": {},
 	"omp-graphify": { tools: ["code_graph"], commands: ["graphify"] },
+	"omp-stats-sync": { commands: ["stats-sync"] },
 };
 
 class UsageError extends Error {}

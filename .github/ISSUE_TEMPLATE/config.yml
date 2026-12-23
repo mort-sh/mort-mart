@@ -15,3 +15,6 @@ contact_links:
   - name: omp-graphify bug or idea
     url: https://github.com/mort-sh/omp-graphify/issues/new/choose
     about: Graphify code graphs in omp.
+  - name: omp-stats-sync bug or idea
+    url: https://github.com/mort-sh/omp-stats-sync/issues/new/choose
+    about: Syncing omp sessions from your SSH hosts.

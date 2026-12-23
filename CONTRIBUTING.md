@@ -6,6 +6,7 @@ request conventions with the extension repositories
 [omp-portkey-integration](https://github.com/mort-sh/omp-portkey-integration),
 [omp-sidebar-extension](https://github.com/mort-sh/omp-sidebar-extension),
 [omp-software-factory](https://github.com/mort-sh/omp-software-factory),
+[omp-stats-sync](https://github.com/mort-sh/omp-stats-sync),
 [omp-worktrunk-extension](https://github.com/mort-sh/omp-worktrunk-extension)), each of which has a CONTRIBUTING.md
 for its own releases. CLAUDE.md explains the catalog layout and its constraints.
 

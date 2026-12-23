@@ -189,6 +189,36 @@
       ]
     },
     {
+      "name": "omp-stats-sync",
+      "source": {
+        "source": "github",
+        "repo": "mort-sh/omp-stats-sync",
+        "sha": "87df2a6f890f5627ba34d1ce641159eeeeeca55a"
+      },
+      "displayName": "omp Stats Sync",
+      "description": "Copies omp sessions from your SSH hosts so /stats covers every machine, without touching local history.",
+      "version": "0.1.1",
+      "author": {
+        "name": "m0rt",
+        "email": "mort@paradox.zone"
+      },
+      "homepage": "https://github.com/mort-sh/omp-stats-sync",
+      "repository": "https://github.com/mort-sh/omp-stats-sync",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "omp",
+        "extension",
+        "stats",
+        "ssh",
+        "sync"
+      ],
+      "tags": [
+        "omp",
+        "extension"
+      ]
+    },
+    {
       "name": "omp-tui",
       "source": "./",
       "skills": [

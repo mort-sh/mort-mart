@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/catalog.svg" alt="A shell running omp plugin marketplace add mort-sh/mort-mart, which prints Added marketplace, then omp plugin discover listing seven entries in cyan with their versions and descriptions: identity-scrub@1.0.0, omp-sidebar-extension@0.8.0, omp-worktrunk-extension@0.6.0, omp-software-factory@0.8.1, omp-portkey-integration@0.2.0, omp-graphify@0.3.0 and omp-tui@0.1.0" width="809">
+  <img src="docs/images/catalog.svg" alt="A shell running omp plugin marketplace add mort-sh/mort-mart, which prints Added marketplace, then omp plugin discover listing eight entries in cyan with their versions and descriptions: identity-scrub@1.0.0, omp-sidebar-extension@0.8.0, omp-worktrunk-extension@0.6.0, omp-software-factory@0.8.1, omp-portkey-integration@0.2.0, omp-graphify@0.3.0, omp-stats-sync@0.1.1 and omp-tui@0.1.0" width="809">
 </p>
 
 This is a catalog, not an application: there is nothing to build or run. omp reads `.omp-plugin/marketplace.json`,
-which lists seven entries; Claude Code reads `.claude-plugin/marketplace.json`, which lists the one that works there
+which lists eight entries; Claude Code reads `.claude-plugin/marketplace.json`, which lists the one that works there
 too. Every entry is installed with `<name>@mort-mart`:
 
 | Entry | What it does |
@@ -25,6 +25,7 @@ too. Every entry is installed with `<name>@mort-mart`:
 | **`omp-software-factory`** | Makes Beads (`bd`) the backbone of a session: claim a task before editing, close it when done, at three enforcement levels (`off`, `nudge`, `strict`). omp only. |
 | **`omp-portkey-integration`** | Portkey's per-model prices for the models reached through a Portkey AI gateway, so recorded costs, `/stats` and model lists show what each request costs. omp only. |
 | **`omp-graphify`** | Code graph lookups through `code_graph`, suggestions when searches miss, and background graph updates. omp only. |
+| **`omp-stats-sync`** | `/stats-sync` copies omp sessions from the hosts in your SSH config, so `/stats` shows work from every machine. Local sessions are never written. omp only. |
 | **`omp-tui`** | Nine skills for building omp extension UI: components, chrome, overlays, interactive input, theme, tool rendering, previews and recipes. omp only. |
 
 <p align="center">
@@ -111,7 +112,7 @@ The allowlist is `githooks/identity-scrub.conf`; `install.sh` points `core.hooks
 
 ## The omp extensions
 
-The five extensions are separate repositories. The omp catalog installs each one from GitHub at a pinned commit:
+The six extensions are separate repositories. The omp catalog installs each one from GitHub at a pinned commit:
 
 | Entry | Source | Commit |
 |---|---|---|
@@ -120,22 +121,28 @@ The five extensions are separate repositories. The omp catalog installs each one
 | `omp-software-factory` | `git-subdir`, `mort-sh/omp-software-factory`, path `plugins/omp-software-factory` | `8058f43` |
 | `omp-portkey-integration` | `github`, `mort-sh/omp-portkey-integration` | `53d1eb2` |
 | `omp-graphify` | `github`, `mort-sh/omp-graphify` | `17e640a` |
+| `omp-stats-sync` | `github`, `mort-sh/omp-stats-sync` | `87df2a6` |
 
 omp clones the repository, checks out that commit and copies the plugin; each extension loads through the
 `omp.extensions` entry in its `package.json`. In a session they show up as the `/filetree` and `/filetree-config`
 commands, `/wt-manage`, `/wt-ui` and the `worktrunk` tool, and `/factory` with the `factory_claim`, `factory_close`,
 `factory_discover` and `factory_status` tools. `omp-portkey-integration` adds nothing of its own and corrects the
 prices omp records and lists for Portkey-routed models. `omp-graphify` adds `/graphify` and offers `code_graph` when
-the project has a graph. Each repository's README covers its own use:
+the project has a graph. `omp-stats-sync` adds `/stats-sync`. Each repository's README covers its own use:
 [omp-sidebar-extension](https://github.com/mort-sh/omp-sidebar-extension),
 [omp-worktrunk-extension](https://github.com/mort-sh/omp-worktrunk-extension),
 [omp-software-factory](https://github.com/mort-sh/omp-software-factory),
 [omp-portkey-integration](https://github.com/mort-sh/omp-portkey-integration),
-[omp-graphify](https://github.com/mort-sh/omp-graphify).
+[omp-graphify](https://github.com/mort-sh/omp-graphify),
+[omp-stats-sync](https://github.com/mort-sh/omp-stats-sync).
 
 Install `omp-graphify` with `omp plugin install omp-graphify@mort-mart`. The extension does not bundle the
 [graphify CLI](https://github.com/Graphify-Labs/graphify): install it with `uv tool install graphifyy` or
 `pipx install graphifyy`, then run `/graphify init` in your project to build its graph.
+
+Install `omp-stats-sync` with `omp plugin install omp-stats-sync@mort-mart`, then run `/stats-sync preview` to see
+what it would copy and `/stats-sync` to copy it. It reaches hosts with your own `ssh` in batch mode, so a host that
+asks for a password or a code is skipped, and `/stats-sync config` picks the hosts.
 
 Each pin is an extension's newest release: a `vX.Y.Z` tag with a GitHub release, made by that repository's release
 job. The **Sync releases** workflow here (`scripts/sync-releases.ts`) checks every day, and is started by each release
@@ -229,7 +236,7 @@ the whole tree, so those would load as part of it):
 </table>
 
 ```text
-.omp-plugin/marketplace.json     the omp catalog: seven entries
+.omp-plugin/marketplace.json     the omp catalog: eight entries
 .claude-plugin/marketplace.json  the Claude Code catalog: identity-scrub
 plugins/
   identity-scrub/                githooks/ payload and the identity-scrub skill
@@ -238,6 +245,7 @@ plugins/
   omp-software-factory/          submodule, mort-sh/omp-software-factory (plugin in plugins/omp-software-factory)
   omp-portkey-integration/       submodule, mort-sh/omp-portkey-integration
   omp-graphify/                  submodule, mort-sh/omp-graphify
+  omp-stats-sync/                submodule, mort-sh/omp-stats-sync
 skills/omp-tui/                  the nine omp-tui skills
 scripts/                         check-pins.sh, screenshots.ts, term-svg.ts, sync-releases.ts (+ its tests)
 .github/                         CI, the Sync releases workflow, omp-version (the omp CI draws pictures with), templates
