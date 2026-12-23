@@ -193,11 +193,11 @@
       "source": {
         "source": "github",
         "repo": "mort-sh/omp-stats-sync",
-        "sha": "a62c260c59971f432ea71522d42056f8001d9ab3"
+        "sha": "87df2a6f890f5627ba34d1ce641159eeeeeca55a"
       },
       "displayName": "omp Stats Sync",
       "description": "Copies omp sessions from your SSH hosts so /stats covers every machine, without touching local history.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "m0rt",
         "email": "mort@paradox.zone"

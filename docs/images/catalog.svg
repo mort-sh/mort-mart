@@ -163,7 +163,7 @@
 <text x="480" y="506" textLength="42" fill="#d7dae0" opacity="0.6">graph</text>
 <text x="530.4" y="506" textLength="67.2" fill="#d7dae0" opacity="0.6">updates.</text>
 <text x="34.8" y="526" textLength="117.6" fill="#00cdcd">omp-stats-sync</text>
-<text x="152.4" y="526" textLength="50.4" fill="#d7dae0">@0.1.0</text>
+<text x="152.4" y="526" textLength="50.4" fill="#d7dae0">@0.1.1</text>
 <text x="51.6" y="546" textLength="50.4" fill="#d7dae0" opacity="0.6">Copies</text>
 <text x="110.4" y="546" textLength="25.2" fill="#d7dae0" opacity="0.6">omp</text>
 <text x="144" y="546" textLength="67.2" fill="#d7dae0" opacity="0.6">sessions</text>
