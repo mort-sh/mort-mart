@@ -32,13 +32,16 @@ type(scope): what the change does, in the imperative
 The scope is optional and names the area (`identity-scrub`, `omp-tui`, `market`). `!` after the type or scope (`feat!:`) marks a
 breaking change. Keep the subject under 72 characters; add a body only when the reason is not obvious from the diff.
 Never add `Co-Authored-By` or other trailers: the identity-scrub hooks rewrite author identities, and a trailer would
-survive them. CI rejects a pull request whose title or commit subjects do not follow this.
+survive them. The checks before a push and a merge reject a title or subject that does not follow this.
 
 ## Pull requests
 
 - Branch from `main`; the title is a Conventional Commit subject: pull requests are squash-merged and the title becomes
   the commit on `main`.
-- Fill in the template. CI's **Catalog gate** runs what you run before you push:
+- Fill in the template. GitHub Actions minutes are limited, so the checks run on your machine and nothing runs on GitHub
+  for a push or a pull request. `make setup` switches on the hook that runs the gate before each push, and `make ship
+  PR=<n>` runs everything on the pull request merged with `main`, then merges it. GitHub shows no checks on a pull
+  request, so merge that way and not on the website. The gate (`make ci-gate`) is:
 
   ```bash
   scripts/check-pins.sh                              # catalog shas match the submodules; the root stays clean
@@ -48,18 +51,18 @@ survive them. CI rejects a pull request whose title or commit subjects do not fo
   ```
 
 - **Catalog integration** must pass too: `bun scripts/catalog-integration.ts` installs every entry from a clone of HEAD
-  into a throwaway omp home and checks them together in a real omp session. CI runs it against the newest omp on
-  every pull request and daily; a failed daily run opens an issue.
+  into a throwaway omp home and checks them together in a real omp session. `make ci` and `make ship` run it with the
+  newest omp, and GitHub runs it daily; a failed daily run opens an issue.
 - A user-visible change to an in-repo plugin or skill bumps its `version` in `plugin.json` and both catalogs: omp and
   Claude Code update installs only when it moves.
-- When you draw the pictures with a newer omp, set `.github/omp-version` to that version in the same pull request, so CI
-  draws them the same way.
+- When you draw the pictures with a newer omp, set `.github/omp-version` to that version in the same pull request, so the
+  gate draws them the same way.
 
 ## Extension releases
 
 The extensions are released in their own repositories, as `vX.Y.Z` tags with GitHub releases
 (`bun scripts/release.ts prepare` there). This repository follows them by itself: the **Sync releases** workflow runs
-`bun scripts/sync-releases.ts --push` every hour, and each extension's release job starts it at once when it can. For
+`bun scripts/sync-releases.ts --push` every day, and each extension's release job starts it at once when it can. For
 every extension whose newest release tag is not what the catalog pins, it moves the catalog entry (`sha` and
 `version`), the submodule, the README's pinned-commit row and version mentions, and the README pictures to the tag,
 runs `scripts/check-pins.sh`, and pushes one commit to `main` as the identity-scrub identity
@@ -85,9 +88,8 @@ bash scripts/release.sh vX.Y.Z             # check pins and show the exact commi
 bash scripts/release.sh vX.Y.Z --publish   # with gh authenticated, create the GitHub tag and release
 ```
 
-Publishing requires a successful **CI** run for that exact commit. When **Sync releases** pushes with the GitHub
-Actions token, the push does not trigger CI. In GitHub, go to **Actions → CI → Run workflow**, choose `main`, wait
-for it to pass, then retry the publish command. If `main` has advanced, synchronize your checkout and plan again.
+Publishing requires a successful **CI** run for that exact commit, and nothing starts one by itself. In GitHub, go to
+**Actions → CI → Run workflow**, choose `main`, wait for it to pass, then run the publish command. If `main` has advanced, synchronize your checkout and plan again.
 
 ## Issues
 

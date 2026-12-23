@@ -1,4 +1,4 @@
-# Keeps the catalog on every extension's newest release (CONTRIBUTING.md, "Extension releases"). Every hour, and
+# Keeps the catalog on every extension's newest release (CONTRIBUTING.md, "Extension releases"). Every day, and
 # whenever an extension's release job starts it, `bun scripts/sync-releases.ts --push` finds each extension's newest
 # vX.Y.Z tag and, when the catalog pins anything else, moves the catalog entry, the submodule, the README and its
 # pictures to it, runs check-pins.sh and pushes the commit to main. A run with nothing new changes nothing.
@@ -6,7 +6,7 @@ name: Sync releases
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 6 * * *" # before the daily Catalog integration run, so that tests the newest pins
   workflow_dispatch:
     inputs:
       entry:
